@@ -1,16 +1,15 @@
 from django.contrib import admin
+from . import models
 
-from .models import models
+@admin.register(models.Professor) 
+class ProfessorAdmin(admin.ModelAdmin):
+    list_display = ('id','nome','email','telefone','ativo',)
 
-@admin.register(models.Paciente) #Registrando a classe paciente no portal do Python. 
-class PacienteAdmin(admin.ModelAdmin):
-    list_display = ('id','nome','email', 'telefone','ativo',)
+@admin.register(models.Aluno)
 
-@admin.register(models.Medico)
+class AlunoAdmin(admin.ModelAdmin):
+    list_display = ('id','nome','email','telefone','ativo')
 
-class MedicoAdmin(admin.ModelAdmin):
-    list_display = ('id','nome','email','telefone','especialidade','crm','ativo')
-
-@admin.register(models.Consulta)
-class Consulta(admin.ModelAdmin):
-    list_display = ('id','paciente_id','medico_id','data_consulta','ativa','observacao', 'status' )
+@admin.register(models.Turma)
+class Turma(admin.ModelAdmin):
+    list_display = ('id','aluno_id','professor_id','data_criacao','ativa','observacao', 'status' )
